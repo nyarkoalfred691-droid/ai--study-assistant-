@@ -1,0 +1,42 @@
+
+function generateAnswer() {
+
+  const question = document.getElementById("question").value;
+  const response = document.getElementById("response");
+
+  if(question.trim() === ""){
+    response.innerHTML = "Please enter a question.";
+    return;
+  }
+
+  response.innerHTML = "Generating answer...";
+
+  setTimeout(() => {
+
+    let answer = "";
+
+    const q = question.toLowerCase();
+
+    if(q.includes("python")){
+      answer = "Python is a high-level programming language used for web development, AI, data science, and automation.";
+    }
+    else if(q.includes("html")){
+      answer = "HTML stands for HyperText Markup Language. It is used to structure web pages.";
+    }
+    else if(q.includes("css")){
+      answer = "CSS is used to style and design web pages by controlling colors, layouts, and fonts.";
+    }
+    else if(q.includes("javascript")){
+      answer = "JavaScript is a programming language used to make websites interactive.";
+    }
+    else if(q.includes("database")){
+      answer = "A database is an organized collection of data that can be stored, managed, and retrieved.";
+    }
+    else{
+      answer = "This is an AI-generated study response based on your question: " + question;
+    }
+
+    response.innerHTML = answer;
+
+  }, 1000);
+}
